@@ -4,6 +4,8 @@ import java.util.List;
 import org.springframework.stereotype.Component;
 
 import br.edu.unifio.sales_backend.dto.request.CategoryCreateRequestDTO;
+import br.edu.unifio.sales_backend.dto.request.CategoryUpdateRequestDTO;
+import br.edu.unifio.sales_backend.dto.response.CategoryListResponseDTO;
 import br.edu.unifio.sales_backend.dto.response.CategoryResponseDTO;
 import br.edu.unifio.sales_backend.entity.Category;
 
@@ -20,7 +22,7 @@ public class CategoryMapper {
         return category;
     }
 
-    public void updateEntityFromDTO(CategoryCreateRequestDTO dto, Category category) {
+    public void updateEntityFromDTO(CategoryUpdateRequestDTO dto, Category category) {
         if (dto == null || category == null) {
             return;
         }
@@ -43,5 +45,13 @@ public class CategoryMapper {
         return categories.stream()
                 .map(this::toResponseDTO)
                 .toList();
+    }
+
+    public CategoryListResponseDTO toListResponseDTO(List<Category> categories) {
+        List<CategoryResponseDTO> items = categories.stream()
+                .map(this::toResponseDTO)
+                .toList();
+
+        return new CategoryListResponseDTO(items.size(), items);
     }
 }

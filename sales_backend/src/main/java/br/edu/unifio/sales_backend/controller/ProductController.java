@@ -23,7 +23,7 @@ import br.edu.unifio.sales_backend.service.ProductService;
 import jakarta.validation.Valid;
 
 @RestController 
-@RequestMapping("/products")
+@RequestMapping("/product")
 public class ProductController {
 
     private final ProductMapper productMapper;
