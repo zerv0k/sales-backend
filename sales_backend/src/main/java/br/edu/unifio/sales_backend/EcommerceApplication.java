@@ -1,4 +1,4 @@
-package br.edu.unifio.ecommerce;
+package br.edu.unifio.sales_backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

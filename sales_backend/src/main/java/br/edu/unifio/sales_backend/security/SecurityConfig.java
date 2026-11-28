@@ -1,4 +1,4 @@
-package br.edu.unifio.ecommerce.security;
+package br.edu.unifio.sales_backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
