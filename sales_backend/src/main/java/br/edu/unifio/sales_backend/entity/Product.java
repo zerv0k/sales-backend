@@ -8,18 +8,18 @@ import lombok.Data;
 @Entity
 @Data
 
-public class Produto {
+public class Product {
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Integer id;
 
-    private String nome;
+    private String name;
 
-    private String descricao;
+    private String description;
 
-    private Short estoque;
+    private Short stock;
 
-    private BigDecimal preco;
+    private BigDecimal value;
 
     @ManyToOne
     @JoinColumn(name = "category_id")
