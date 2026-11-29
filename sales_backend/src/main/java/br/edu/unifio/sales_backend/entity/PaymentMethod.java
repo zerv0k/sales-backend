@@ -12,7 +12,7 @@ import lombok.Data;
 public class PaymentMethod {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Short id;
+    private Long id;
 
     private String name;
 

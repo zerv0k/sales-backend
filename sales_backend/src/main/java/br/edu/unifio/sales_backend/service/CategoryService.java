@@ -6,8 +6,11 @@ import br.edu.unifio.sales_backend.entity.Category;
 import br.edu.unifio.sales_backend.exception.ResourceNotFoundException;
 import br.edu.unifio.sales_backend.repository.CategoryRepository;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class CategoryService {
-    
+
     private final CategoryRepository categoryRepository;
 
     public CategoryService(CategoryRepository categoryRepository) {
@@ -20,7 +23,10 @@ public class CategoryService {
 
     public Category findById(Long id) {
         return categoryRepository.findById(id)
-            .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + id));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException(
+                                "Category not found with ID: " + id
+                        ));
     }
 
     public Category create(Category category) {

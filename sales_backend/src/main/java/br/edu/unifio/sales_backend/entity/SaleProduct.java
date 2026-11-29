@@ -1,9 +1,6 @@
 package br.edu.unifio.sales_backend.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -14,15 +11,19 @@ import java.math.BigDecimal;
 public class SaleProduct {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Short id;
+    private Long id;
 
-    private Short saleId;
+    @ManyToOne
+    @JoinColumn(name = "sale_id")
+    private Sale sale;
 
-    private Short product_id;
+    @ManyToOne
+    @JoinColumn(name = "product_id")
+    private Product product;
 
     private BigDecimal quantity;
 
-    private BigDecimal unity_price;
+    private BigDecimal unityPrice;
 
-    private BigDecimal total_amount;
+    private BigDecimal totalAmount;
 }

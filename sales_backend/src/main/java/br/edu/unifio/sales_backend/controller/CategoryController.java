@@ -31,9 +31,9 @@ public class CategoryController {
     private final CategoryMapper categoryMapper;
     private final CategoryService categoryService;
 
-    public CategoryController(CategoryService categoryService, CategoryMapper categoryMapepr) {
+    public CategoryController(CategoryService categoryService, CategoryMapper categoryMapper) {
         this.categoryService = categoryService;
-        this.categoryMapper = categoryMapepr;
+        this.categoryMapper = categoryMapper;
     }
 
     @GetMapping

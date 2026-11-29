@@ -13,17 +13,13 @@ import java.time.LocalDateTime;
 public class Sale {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Short id;
+    private Long id;
 
     @ManyToOne
     @JoinColumn(name = "payment_method_id")
-    private Short paymentMethodId;
+    private PaymentMethod paymentMethodId;
 
     private BigDecimal subtotal;
 
-    private BigDecimal discount_amount;
-
-    private BigDecimal total_amount;
-
-    private LocalDateTime created_at;
+    private LocalDateTime createdAt;
 }

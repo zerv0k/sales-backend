@@ -38,14 +38,28 @@ public class ProductService {
         return productRepository.save(product);
     }
 
+
     public Product update(Product product, Long categoryId) {
+
+        Product existingProduct = findById(product.getId());
+
         if (categoryId != null) {
             Category category = categoryRepository.findById(categoryId)
-                .orElseThrow(() -> new ResourceNotFoundException("Category not found with id: " + categoryId));
-            product.setCategory(category);
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Category not found with id: " + categoryId
+                    ));
+
+            existingProduct.setCategory(category);
         }
-        return productRepository.save(product);
+
+        existingProduct.setName(product.getName());
+        existingProduct.setDescription(product.getDescription());
+        existingProduct.setActive(product.isActive());
+        existingProduct.setValue(product.getValue());
+
+        return productRepository.save(existingProduct);
     }
+
 
     public void delete(Long id) {
         Product product = findById(id);

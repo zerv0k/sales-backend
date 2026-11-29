@@ -23,7 +23,7 @@ public class ProductMapper {
         Product product = new Product();
         product.setName(dto.getName());
         product.setDescription(dto.getDescription());
-        product.set_active(dto.getIsActive() != null ? dto.getIsActive() : true);
+        product.setActive(dto.getIsActive() != null ? dto.getIsActive() : true);
         product.setValue(dto.getValue());
         return product;
     }
@@ -39,7 +39,7 @@ public class ProductMapper {
             product.setDescription(dto.getDescription());
         }
         if (dto.getIsActive() != null) {
-            product.set_active(dto.getIsActive());
+            product.setActive(dto.getIsActive());
         }
         if (dto.getValue() != null) {
             product.setValue(dto.getValue());
@@ -54,7 +54,7 @@ public class ProductMapper {
         dto.setId(product.getId());
         dto.setName(product.getName());
         dto.setDescription(product.getDescription());
-        dto.setActive(product.is_active());
+        dto.setActive(product.isActive());
         dto.setValue(product.getValue());
         dto.setCategory(categoryMapper.toResponseDTO(product.getCategory()));
         return dto;

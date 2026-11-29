@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -26,9 +27,10 @@ public class Product {
 
     private String description;
 
-    private boolean is_active = true;
+    private boolean active = true;
 
-    @DecimalMin(value="0.00")
+    @NotNull
+    @DecimalMin(value="0.01")
     private BigDecimal value;
 
     @ManyToOne
